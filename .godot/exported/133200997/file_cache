@@ -1,0 +1,15 @@
+res://Fonts/heartbit2x.tres::270b448935ad1bf7f288ba6eaa11e506::1594956520::res://.godot/exported/133200997/export-458ea2bccf9660ed402a65e77f5a8624-heartbit2x.res
+res://Fonts/ManaFont.tres::d1040506cb87bb61b05a30378b198fe6::1594956520::res://.godot/exported/133200997/export-5282f262c09bc9d8fd40d0ab762530c5-ManaFont.res
+res://Frames/arrow_left_frames.tres::76e46e2275d1440a3e87cb751448452e::1594956520::res://.godot/exported/133200997/export-85d649f8475aeddd9a47386fea8c7650-arrow_left_frames.res
+res://Frames/arrow_right_frames.tres::a90f7f050232f1359a321db1f573da12::1594956520::res://.godot/exported/133200997/export-105c68e69e229b09b94fca5f5e0bde14-arrow_right_frames.res
+res://Frames/arrow_up_frames.tres::445d0bbd5d3b4f134fb86cc940f84701::1594956520::res://.godot/exported/133200997/export-bf81d9bea9ba9f7c6d4190cdf4583066-arrow_up_frames.res
+res://Frames/note_frames.tres::45c948741a5f7822371b81160d1e1eea::1594956520::res://.godot/exported/133200997/export-291c6d9c59c123b1c440ae7f9fef6ef1-note_frames.res
+res://Plugins/Camera2D/Camera2D.tscn::9a38c63344745655ede3dcb9776b808a::1594956520::res://.godot/exported/133200997/export-c7d6e6489b2a674a725ddb375791ac1a-Camera2D.scn
+res://Scenes/ArrowButton.tscn::310482fb4570b6174983eba86693c43e::1594956520::res://.godot/exported/133200997/export-2df793a31046d0122b8ae17ec89fc1a3-ArrowButton.scn
+res://Scenes/Conductor.tscn::a58c2affaad6d1d667ec70d8bb246c9a::1594956520::res://.godot/exported/133200997/export-3f6f83696a850ec6268f7991785eafee-Conductor.scn
+res://Scenes/End.tscn::02b96ceb79fd2b824251a06f1eeda4ed::1594956520::res://.godot/exported/133200997/export-a609a58946365ca5a53456b8e2e919be-End.scn
+res://Scenes/Game.tscn::eab24be284e7dade168ba722bd6bd71c::1795461250::res://.godot/exported/133200997/export-8ec1ce4394550eef6b399142f35b815f-Game.scn
+res://Scenes/Global.tscn::06779954a435b06822ca1f1f9f6095a3::1594956520::res://.godot/exported/133200997/export-f70283d40551af88c23ef0b04b34eedd-Global.scn
+res://Scenes/Menu.tscn::f3c0c7619c7410d1be6118b529fa8fe3::1795461506::res://.godot/exported/133200997/export-c66ca9adccb575bddabad42984d7fed5-Menu.scn
+res://Scenes/Note.tscn::eb1c05844a35955d2d5678c9d9542682::1795460829::res://.godot/exported/133200997/export-da987382b8c50fef8f883365c92a3ae5-Note.scn
+res://default_env.tres::756de160834ef7cc033c2a79cd80f338::1594956520::res://.godot/exported/133200997/export-7cf3fd67ad9f55210191d77b582b8209-default_env.res
