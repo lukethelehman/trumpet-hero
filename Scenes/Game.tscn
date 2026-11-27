@@ -33,6 +33,9 @@ sprite_frames = ExtResource("3")
 input = "right"
 
 [node name="Label" type="Label" parent="." unique_id=1444121225]
+offset_left = 5.0
+offset_right = 15.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Combo" type="Label" parent="." unique_id=832004198]

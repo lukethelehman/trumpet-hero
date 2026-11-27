@@ -30,7 +30,7 @@ func initialize(lane):
 	if lane == 0:
 		$AnimatedSprite2D.frame = 0
 		position = LEFT_LANE_SPAWN
-	elif lane == 1:
+	elif lane  == 1:
 		$AnimatedSprite2D.frame = 1
 		position = CENTRE_LANE_SPAWN
 	elif lane == 2:
