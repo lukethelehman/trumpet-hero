@@ -9,7 +9,7 @@ var good = 0
 var okay = 0
 var missed = 0
 
-var bpm = 115
+var bpm = 185
 
 var song_position = 0.0
 var song_position_in_beats = 0
@@ -35,14 +35,12 @@ var song_started = false
 var chart_index = 0
 var travel_time = 2.0
 
-
-
 func _ready():
 	countdown_duration = countdown_beats * $Conductor.sec_per_beat
-	game_time = -countdown_duration 
+	game_time = - countdown_duration 
 	$Conductor.play_with_beat_offset(countdown_beats)
 	
-	var file = "res://charts/C-scale.json"
+	var file = "res://charts/st-thomas.json"
 	var chart_as_text = FileAccess.get_file_as_string(file)
 	chart = JSON.parse_string(chart_as_text)
 	
@@ -54,6 +52,7 @@ func _process(_delta):
 		if game_time >= 0.0:
 			game_time = 0.0
 			song_started = true
+			
 	else:
 		game_time = $Conductor.song_position
 
@@ -69,43 +68,16 @@ func _process(_delta):
 		else:
 			break
 
+
 func _input(event):
 	if event.is_action("escape"):
 		if get_tree().change_scene_to_file("res://Scenes/Menu.tscn") != OK:
 			print("Error changing scene to Menu")
 
-#func _on_Conductor_measure(pos):
-	#if pos == 1:
-		#_spawn_note(spawn_1_beat)
-
-func _on_Conductor_beat(pos):
-	#song_position_in_beats = pos
-	#print("Current beat: ", song_position_in_beats)
-	#print("Chart beat: ", chart[0]["beat"])
-	#for entry in chart:
-		#if entry["beat"] == (song_position_in_beats - 1):
-			#var valves = entry["valves"]
-			#print(valves[0], valves[1], valves[2])
-			
-
-	if song_position_in_beats > 404:
-		Global.set_score(score)
-		Global.combo = max_combo
-		Global.great = great
-		Global.good = good
-		Global.okay = okay
-		Global.missed = missed
-		if get_tree().change_scene_to_file("res://Scenes/End.tscn") != OK:
-			print("Error changing scene to End")
-
-
 func _spawn_note(valves):
-	for lane in range(3):
-		if valves[lane] == 1:
-			var instance = note.instantiate()
-			instance.initialize(lane)
-			add_child(instance)
-
+	var instance = note.instantiate()
+	instance.initialize(valves)
+	add_child(instance)
 
 func increment_score(by):
 	if by > 0:

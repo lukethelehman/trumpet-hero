@@ -5,13 +5,24 @@
 [ext_resource type="Script" uid="uid://cu10yihjdw3lr" path="res://Scripts/Note.gd" id="4"]
 
 [sub_resource type="RectangleShape2D" id="1"]
-size = Vector2(8, 8)
+size = Vector2(100, 8)
 
 [node name="Note" type="Area2D" unique_id=804605703 groups=["note"]]
+collision_mask = 14
 script = ExtResource("4")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=305814804]
+[node name="valve1" type="AnimatedSprite2D" parent="." unique_id=305814804]
+position = Vector2(-38, 0)
 sprite_frames = ExtResource("1")
+
+[node name="valve2" type="AnimatedSprite2D" parent="." unique_id=1043687277]
+sprite_frames = ExtResource("1")
+frame = 1
+
+[node name="valve3" type="AnimatedSprite2D" parent="." unique_id=127362471]
+position = Vector2(38, 0)
+sprite_frames = ExtResource("1")
+frame = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1485579590]
 shape = SubResource("1")
@@ -32,12 +43,10 @@ gravity = Vector2(0, 0)
 wait_time = 0.3
 one_shot = true
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1394743524]
+[node name="Node2D" type="Node2D" parent="." unique_id=1657230399]
 
-[node name="Label" type="Label" parent="Node2D" unique_id=702023226]
-anchors_preset = -1
-anchor_right = 0.046
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Label" type="Label" parent="Node2D" unique_id=518150937]
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

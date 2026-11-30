@@ -1,11 +1,11 @@
 extends AudioStreamPlayer
 
-@export var bpm := 100
+@export var bpm := 185
 @export var measures := 4
 
 # Tracking the beat and song position
 var song_position = 0.0
-var song_position_in_beats = 1
+var song_position_in_beats = 0
 var sec_per_beat = 60.0 / bpm
 var last_reported_beat = 0
 var beats_before_start = 0
@@ -69,6 +69,7 @@ func _on_StartTimer_timeout():
 														AudioServer.get_output_latency())
 		$StartTimer.start()
 	else:
+		print(song_position_in_beats)
 		play()
 		$StartTimer.stop()
 	_report_beat()

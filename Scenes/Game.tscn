@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://d1aom4j4o80rf"]
 
-[ext_resource type="PackedScene" path="res://Scenes/ArrowButton.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bxr6xbhn0bd7x" path="res://Scenes/ValveInput.tscn" id="1"]
 [ext_resource type="SpriteFrames" path="res://Frames/arrow_left_frames.tres" id="2"]
 [ext_resource type="SpriteFrames" path="res://Frames/arrow_right_frames.tres" id="3"]
 [ext_resource type="Texture2D" uid="uid://c7lyjnchjuc35" path="res://Sprites/game/road/road.png" id="4"]
-[ext_resource type="SpriteFrames" path="res://Frames/arrow_up_frames.tres" id="4_2irst"]
-[ext_resource type="AudioStream" uid="uid://bth1k51g43nor" path="res://Sounds/song.ogg" id="5"]
 [ext_resource type="Script" uid="uid://dfgf7xhulwms0" path="res://Scripts/Game.gd" id="6"]
 [ext_resource type="PackedScene" path="res://Scenes/Conductor.tscn" id="8"]
+[ext_resource type="AudioStream" uid="uid://ck2dsbh14deoh" path="res://Sounds/st-thomas-hero.wav" id="8_2irst"]
 
 [node name="Game" type="Node2D" unique_id=1073529429]
 script = ExtResource("6")
@@ -17,20 +16,22 @@ position = Vector2(100, 0)
 texture = ExtResource("4")
 centered = false
 
-[node name="ArrowUp" parent="." unique_id=1771048083 instance=ExtResource("1")]
-position = Vector2(160, 164)
-sprite_frames = ExtResource("4_2irst")
-input = "up"
-
-[node name="ArrowLeft" parent="." unique_id=2116987976 instance=ExtResource("1")]
+[node name="valve1" parent="." unique_id=2116987976 instance=ExtResource("1")]
 position = Vector2(120, 164)
 sprite_frames = ExtResource("2")
-input = "left"
+input = null
+lane = null
 
-[node name="ArrowButton" parent="." unique_id=1118359400 instance=ExtResource("1")]
+[node name="valve2" parent="." unique_id=1771048083 instance=ExtResource("1")]
+position = Vector2(160, 164)
+input = null
+lane = null
+
+[node name="valve3" parent="." unique_id=1118359400 instance=ExtResource("1")]
 position = Vector2(200, 164)
 sprite_frames = ExtResource("3")
-input = "right"
+input = null
+lane = null
 
 [node name="Label" type="Label" parent="." unique_id=1444121225]
 offset_left = 5.0
@@ -46,9 +47,8 @@ offset_bottom = 49.0
 horizontal_alignment = 1
 
 [node name="Conductor" parent="." unique_id=1647301828 instance=ExtResource("8")]
-stream = ExtResource("5")
+stream = ExtResource("8_2irst")
 volume_db = -15.0
-bpm = 115
 
 [connection signal="beat" from="Conductor" to="." method="_on_Conductor_beat"]
 [connection signal="measure" from="Conductor" to="." method="_on_Conductor_measure"]

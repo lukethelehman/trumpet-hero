@@ -8,6 +8,9 @@ const LEFT_LANE_SPAWN = Vector2(120, SPAWN_Y)
 const CENTRE_LANE_SPAWN = Vector2(160, SPAWN_Y)
 const RIGHT_LANE_SPAWN = Vector2(200, SPAWN_Y)
 
+var expected_valves = [0,0,0]
+var scored = false
+
 var speed = 0
 var hit = false
 
@@ -26,26 +29,26 @@ func _physics_process(delta):
 		$Node2D.position.y -= speed * delta
 
 
-func initialize(lane):
-	if lane == 0:
-		$AnimatedSprite2D.frame = 0
-		position = LEFT_LANE_SPAWN
-	elif lane  == 1:
-		$AnimatedSprite2D.frame = 1
-		position = CENTRE_LANE_SPAWN
-	elif lane == 2:
-		$AnimatedSprite2D.frame = 2
-		position = RIGHT_LANE_SPAWN
-	else:
-		printerr("Invalid lane set for note: " + str(lane))
-		return
-
+func initialize(valves):
+	expected_valves = [
+	int(valves[0]),
+	int(valves[1]),
+	int(valves[2])
+]
+	position = Vector2(160, SPAWN_Y)
 	speed = DIST_TO_TARGET / 2.0
+	
+	$valve1.visible = valves[0] == 1
+	$valve2.visible = valves[1] == 1
+	$valve3.visible = valves[2] == 1
 
 
 func destroy(score):
 	$CPUParticles2D.emitting = true
-	$AnimatedSprite2D.visible = false
+	$valve1.visible = false
+	$valve2.visible = false
+	$valve3.visible = false
+	
 	$Timer.start()
 	hit = true
 	if score == 3:
