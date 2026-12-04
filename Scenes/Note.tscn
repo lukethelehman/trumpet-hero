@@ -8,7 +8,7 @@
 size = Vector2(100, 8)
 
 [node name="Note" type="Area2D" unique_id=804605703 groups=["note"]]
-collision_mask = 14
+collision_mask = 15
 script = ExtResource("4")
 
 [node name="valve1" type="AnimatedSprite2D" parent="." unique_id=305814804]

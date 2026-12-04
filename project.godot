@@ -38,6 +38,10 @@ window/size/test_height=540
 
 project/assembly_name="2-Button-2019"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/addons/gdserial/plugin.cfg")
+
 [input]
 
 up={

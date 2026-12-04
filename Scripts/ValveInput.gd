@@ -18,6 +18,9 @@ var current_note = null
 
 var is_pressed = false
 
+
+
+
 func _unhandled_input(event):
 	var inputs = ["left", "up", "right"]
 	var changed = false
@@ -44,13 +47,11 @@ func _update_valve_visual(index, pressed):
 		valve_sprites[index].frame = 0
 
 func _try_hit():
-	print("Trying hit")
+	print("trying hit")
 	if current_note == null:
 		return
 	if current_note.scored:
 		return 
-	print("Expected: ", current_note.expected_valves)
-	print("Current: ", valve_states)
 
 	
 	if valve_states != current_note.expected_valves:
@@ -69,9 +70,20 @@ func _try_hit():
 		get_parent().increment_score(points)
 		current_note.destroy(points)
 		current_note.scored = true
+		_reset()
 	
-	
+func set_valve_states(new_states):
+	if valve_states == new_states:
+		return
+
+	valve_states = new_states
+
+	for i in range(3):
+		_update_valve_visual(i, valve_states[i] == 1)
+
+	_try_hit()
 func _on_PerfectArea_area_entered(area):
+	print("PERFECT AREA DETECTED: ", area.name)
 	if area.is_in_group("note"):
 		perfect = true
 		_try_hit()
@@ -90,20 +102,11 @@ func _on_GoodArea_area_exited(area):
 		good = false
 
 func _on_OkayArea_area_entered(area):
-	print("Entered: ", area.name)
-	print("Is note: ", area.is_in_group("note"))
-
+	print("OKAY AREA DETECTED: ", area.name)
 	if area.is_in_group("note"):
 		okay = true
 		current_note = area
-		print("Current note assigned")
 		_try_hit()
-	#if area.is_in_group("note"):
-		#okay = true
-		#current_note = area
-		#print("Note entered: ", area.name)
-		#print("Current note: ", current_note)
-		#_try_hit()
 
 func _on_OkayArea_area_exited(area):
 	if area.is_in_group("note"):

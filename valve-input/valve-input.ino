@@ -2,9 +2,9 @@
 #define valve_pin_2 A1
 #define valve_pin_3 A2
 
-const int threshold_1 = 0;
-const int threshold_2 = 300;
-const int threshold_3 = 350;
+const int threshold_1 = 650;
+const int threshold_2 = 650;
+const int threshold_3 = 0;
 
 int readings[5];
 
@@ -33,7 +33,7 @@ void loop() {
   else {
     state2 = 0;
   }
-  
+
   int state3;
   if (valve3 > threshold_3){
     state3 = 1;
@@ -46,12 +46,13 @@ void loop() {
   Serial.print(state2);
   Serial.println(state3);
 
-
   // Serial.print("Valve1: ");
   // Serial.println(valve1);
   // Serial.print("Valve2: ");
   // Serial.println(valve2);
   // Serial.print("Valve3: ");
   // Serial.println(valve3);
+
+   delay(10);
 
 }

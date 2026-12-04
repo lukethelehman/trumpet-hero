@@ -1,0 +1,4 @@
+res://Scripts/ValveInput.gd
+res://Scripts/Serial.gd
+res://Scripts/Note.gd
+res://Scenes/Game.tscn

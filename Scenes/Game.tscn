@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dfgf7xhulwms0" path="res://Scripts/Game.gd" id="6"]
 [ext_resource type="PackedScene" path="res://Scenes/Conductor.tscn" id="8"]
 [ext_resource type="AudioStream" uid="uid://ck2dsbh14deoh" path="res://Sounds/st-thomas-hero.wav" id="8_2irst"]
+[ext_resource type="Script" uid="uid://dqq5kn4hc2p3d" path="res://Scripts/Serial.gd" id="8_bf53h"]
 
 [node name="Game" type="Node2D" unique_id=1073529429]
 script = ExtResource("6")
@@ -19,19 +20,16 @@ centered = false
 [node name="valve1" parent="." unique_id=2116987976 instance=ExtResource("1")]
 position = Vector2(120, 164)
 sprite_frames = ExtResource("2")
-input = null
-lane = null
+script = null
 
 [node name="valve2" parent="." unique_id=1771048083 instance=ExtResource("1")]
 position = Vector2(160, 164)
-input = null
-lane = null
+script = null
 
 [node name="valve3" parent="." unique_id=1118359400 instance=ExtResource("1")]
 position = Vector2(200, 164)
 sprite_frames = ExtResource("3")
-input = null
-lane = null
+script = null
 
 [node name="Label" type="Label" parent="." unique_id=1444121225]
 offset_left = 5.0
@@ -49,6 +47,12 @@ horizontal_alignment = 1
 [node name="Conductor" parent="." unique_id=1647301828 instance=ExtResource("8")]
 stream = ExtResource("8_2irst")
 volume_db = -15.0
+
+[node name="Serial" type="Node" parent="." unique_id=1278373263]
+script = ExtResource("8_bf53h")
+
+[node name="ValveInput" parent="." unique_id=1088123060 instance=ExtResource("1")]
+position = Vector2(160, 164)
 
 [connection signal="beat" from="Conductor" to="." method="_on_Conductor_beat"]
 [connection signal="measure" from="Conductor" to="." method="_on_Conductor_measure"]

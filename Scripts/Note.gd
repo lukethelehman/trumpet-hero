@@ -18,15 +18,25 @@ var hit = false
 func _ready():
 	pass
 
-
 func _physics_process(delta):
 	if !hit:
 		position.y += speed * delta
+		if position.y > 150 and position.y < 180:
+			print("note y=", position.y, " global=", global_position,
+				" overlaps=", get_overlapping_areas(),
+				" shape=", $CollisionShape2D.shape, " disabled=", $CollisionShape2D.disabled)
 		if position.y > 200:
 			queue_free()
 			get_parent().reset_combo()
 	else:
 		$Node2D.position.y -= speed * delta
+	#if !hit:
+		#position.y += speed * delta
+		#if position.y > 200:
+			#queue_free()
+			#get_parent().reset_combo()
+	#else:
+		#$Node2D.position.y -= speed * delta
 
 
 func initialize(valves):
