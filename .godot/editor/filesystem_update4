@@ -1,4 +1,5 @@
-res://Scripts/ValveInput.gd
-res://Scripts/Serial.gd
-res://Scripts/Note.gd
+res://Scenes/ValveInput.tscn
 res://Scenes/Game.tscn
+res://Scenes/Menu.tscn
+res://Scenes/Note.tscn
+res://Scripts/Game.gd

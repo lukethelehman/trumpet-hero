@@ -13,21 +13,23 @@
 script = ExtResource("6")
 
 [node name="road" type="Sprite2D" parent="." unique_id=538305624]
-position = Vector2(100, 0)
+position = Vector2(45, 0)
+scale = Vector2(0.07755102, 0.09466527)
 texture = ExtResource("4")
 centered = false
 
 [node name="valve1" parent="." unique_id=2116987976 instance=ExtResource("1")]
-position = Vector2(120, 164)
+position = Vector2(130.00002, 168.00002)
 sprite_frames = ExtResource("2")
 script = null
 
 [node name="valve2" parent="." unique_id=1771048083 instance=ExtResource("1")]
-position = Vector2(160, 164)
+position = Vector2(158, 168)
+frame_progress = 0.044514257
 script = null
 
 [node name="valve3" parent="." unique_id=1118359400 instance=ExtResource("1")]
-position = Vector2(200, 164)
+position = Vector2(188, 168)
 sprite_frames = ExtResource("3")
 script = null
 
@@ -52,6 +54,7 @@ volume_db = -15.0
 script = ExtResource("8_bf53h")
 
 [node name="ValveInput" parent="." unique_id=1088123060 instance=ExtResource("1")]
+visible = false
 position = Vector2(160, 164)
 
 [connection signal="beat" from="Conductor" to="." method="_on_Conductor_beat"]

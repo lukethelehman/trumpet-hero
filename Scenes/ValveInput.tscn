@@ -13,6 +13,8 @@ size = Vector2(8, 16)
 size = Vector2(8, 24)
 
 [node name="ValveInput" type="AnimatedSprite2D" unique_id=1088123060]
+position = Vector2(161, 158.00002)
+scale = Vector2(0.015, 0.015)
 sprite_frames = ExtResource("1")
 script = ExtResource("2")
 
@@ -23,6 +25,7 @@ collision_layer = 8
 shape = SubResource("1")
 
 [node name="GoodArea" type="Area2D" parent="." unique_id=1903069776]
+position = Vector2(66.666664, -0.0010172526)
 collision_layer = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoodArea" unique_id=1000138820]

@@ -11,15 +11,18 @@
 script = ExtResource("1")
 
 [node name="Start_Button" type="TextureButton" parent="." unique_id=1113184323]
-offset_left = 96.0
-offset_top = 61.0
-offset_right = 224.0
-offset_bottom = 109.0
+offset_left = 113.0
+offset_top = 40.99997
+offset_right = 2161.0
+offset_bottom = 2089.0
+scale = Vector2(0.05, 0.05)
 texture_normal = ExtResource("2")
 texture_pressed = ExtResource("2")
 texture_hover = ExtResource("3")
+stretch_mode = 0
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1444156256]
+visible = false
 offset_left = 9.0
 offset_top = 8.0
 offset_right = 57.0
